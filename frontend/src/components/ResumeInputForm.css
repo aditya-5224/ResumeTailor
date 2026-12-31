@@ -1,0 +1,417 @@
+.resume-form-container {
+    width: 100%;
+    max-width: min(1200px, calc(100vw - 2rem));
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.resume-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-2xl);
+    position: relative;
+    box-sizing: border-box;
+}
+
+@keyframes childShine {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: -200% center;
+    }
+}
+
+/* Professional upload area and job description styling */
+.upload-area,
+.job-description-container {
+    height: 220px;
+    width: 100%;
+    position: relative;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background: var(--input-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.upload-area:hover,
+.job-description-container:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+    border-style: solid;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.15);
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(59, 130, 246, 0.02) 100%);
+}
+
+/* Upload area specific styles */
+.upload-area {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+/* Job description container and input */
+.job-description-container {
+    padding: 0;
+}
+
+.job-description-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    padding: var(--spacing-lg);
+    resize: none;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--input-text);
+    font-family: inherit;
+    font-weight: 400;
+}
+
+.job-description-input:focus {
+    outline: none;
+}
+
+.job-description-input::placeholder {
+    color: var(--input-placeholder);
+    font-weight: 400;
+}
+
+/* Resume text input styling */
+.resume-text-section {
+    width: 100%;
+}
+
+.resume-text-container {
+    height: 220px;
+    width: 100%;
+    position: relative;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background: var(--input-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.resume-text-input {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-md);
+    border: none;
+    background: transparent;
+    color: var(--input-text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    border-radius: var(--border-radius-lg);
+}
+
+.resume-text-input::placeholder {
+    color: var(--input-placeholder);
+    font-weight: 400;
+}
+
+.resume-text-input:focus {
+    outline: none;
+}
+
+.resume-text-container:focus-within {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15), 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+/* Professional button container and styling */
+.button-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-xl) 0;
+    min-height: 100px;
+}
+
+.tailor-button {
+    width: auto;
+    min-width: 200px;
+    max-width: 280px;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    background: var(--highlight-gradient);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    box-shadow: 
+        0 4px 14px rgba(59, 130, 246, 0.25),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tailor-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    box-shadow: 
+        0 6px 20px rgba(59, 130, 246, 0.35),
+        0 4px 8px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tailor-button:not(:disabled):active {
+    transform: translateY(-1px);
+    transition: all 0.15s ease;
+    box-shadow: 
+        0 4px 12px rgba(59, 130, 246, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.tailor-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    color: var(--text-tertiary);
+    transform: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-color: var(--border-color);
+}
+
+.tailor-button:focus {
+    outline: none;
+    box-shadow: 
+        0 4px 14px rgba(59, 130, 246, 0.25),
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.error-message {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    color: var(--error-color);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    background: var(--error-bg-color);
+    border: 1px solid rgba(229, 62, 62, 0.2);
+}
+
+.upload-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.upload-icon.spinning {
+    animation: spin 1s linear infinite;
+}
+
+.upload-icon.success {
+    color: var(--success-color);
+    opacity: 1;
+}
+
+.upload-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: 0;
+    margin: 0;
+}
+
+.upload-text {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.upload-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: center;
+    margin: 0;
+}
+
+.upload-link {
+    color: var(--accent-color);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.upload-link:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+}
+
+/* Professional grid layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2xl);
+    width: 100%;
+    align-items: start;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 100%;
+    position: relative;
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-family-heading);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.01em;
+    position: relative;
+}
+
+.form-label::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .upload-area,
+    .job-description-container {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .resume-form {
+        padding: var(--spacing-xl);
+        gap: var(--spacing-xl);
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .upload-area,
+    .job-description-container {
+        height: 180px;
+    }
+}
+
+@media (max-width: 640px) {
+    .resume-form {
+        padding: var(--spacing-lg);
+    }
+    
+    .form-grid {
+        gap: var(--spacing-md);
+    }
+
+    .upload-area,
+    .job-description-container {
+        height: 160px;
+        padding: var(--spacing-md);
+    }
+
+    .job-description-input {
+        padding: var(--spacing-md);
+    }
+    
+    .tailor-button {
+        min-width: 180px;
+        padding: var(--spacing-sm) var(--spacing-xl);
+        font-size: 0.95rem;
+    }
+}
+
+/* Animation keyframes */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    .upload-area,
+    .job-description-container,
+    .tailor-button {
+        transition: none;
+    }
+    
+    .upload-icon.spinning {
+        animation: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+    .upload-area,
+    .job-description-container {
+        border-width: 3px;
+    }
+    
+    .tailor-button {
+        border-width: 2px;
+    }
+}

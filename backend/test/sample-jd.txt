@@ -1,0 +1,4 @@
+Software Engineer Intern - Backend. We are looking for a Computer Science student with strong data structures and algorithms fundamentals.
+Requirements: proficiency in Java or Python or C++, experience building REST APIs with Node.js or Spring Boot, understanding of microservices and system design,
+experience with SQL and NoSQL databases (MongoDB, Redis), Docker, CI/CD, AWS or GCP, Kubernetes is a plus. Familiarity with Kafka, multi-threading and unit testing.
+Good communication, problem solving and teamwork skills. Experience with Git and agile development.

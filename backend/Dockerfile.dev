@@ -1,0 +1,27 @@
+# Development Dockerfile for backend
+FROM node:20-alpine3.19
+
+# Update apk packages to latest versions to reduce vulnerabilities
+RUN apk update && apk upgrade
+
+# Set working directory
+WORKDIR /app
+
+# Install curl for health checks
+RUN apk add --no-cache curl chromium nss freetype harfbuzz ca-certificates ttf-liberation font-carlito font-noto
+ENV PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies including dev dependencies
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Expose port 5000
+EXPOSE 5000
+
+# Start the application in development mode
+CMD ["npm", "run", "dev"]

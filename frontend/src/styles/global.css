@@ -1,0 +1,458 @@
+/* Global styles and theme transitions */
+@keyframes shine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+:root {
+    --transition-speed: 0.3s;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-family-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --glass-blur: blur(16px);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --glass-shine: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 30%,
+        rgba(255,255,255,0.08) 38%,
+        rgba(255,255,255,0.15) 42%,
+        rgba(255,255,255,0.08) 46%,
+        rgba(255,255,255,0) 54%
+    );
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+    --border-radius-xl: 20px;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 2.5rem;
+    --spacing-3xl: 3rem;
+}
+
+/* Light theme - Enhanced professional palette with subtle colors */
+.light-mode {
+    --bg-primary: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    --bg-secondary: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-bg-hover: rgba(255, 255, 255, 0.92);
+    --glass-button-bg: rgba(255, 255, 255, 0.75);
+    --glass-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+    --glass-shadow-hover: 0 8px 32px rgba(59, 130, 246, 0.12);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-tertiary: #64748b;
+    --border-color: rgba(59, 130, 246, 0.08);
+    --border-color-hover: rgba(59, 130, 246, 0.15);
+    --navbar-bg: rgba(255, 255, 255, 0.88);
+    --navbar-text: #1e293b;
+    --input-bg: rgba(255, 255, 255, 0.95);
+    --input-text: #334155;
+    --input-placeholder: #94a3b8;
+    --button-highlight: rgba(59, 130, 246, 0.1);
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-secondary-color: #60a5fa;
+    --accent-light: #dbeafe;
+    --success-color: #10b981;
+    --success-light: #d1fae5;
+    --warning-color: #f59e0b;
+    --warning-light: #fef3c7;
+    --error-color: #ef4444;
+    --error-bg-color: rgba(254, 226, 226, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --shadow-color: rgba(59, 130, 246, 0.05);
+    --highlight-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+/* Dark theme - Enhanced professional palette with subtle colors */
+.dark-mode {
+    --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --bg-secondary: #1e293b;
+    --glass-bg: rgba(30, 41, 59, 0.85);
+    --glass-bg-hover: rgba(51, 65, 85, 0.92);
+    --glass-button-bg: rgba(51, 65, 85, 0.75);
+    --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --glass-shadow-hover: 0 8px 32px rgba(59, 130, 246, 0.15);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --border-color: rgba(59, 130, 246, 0.08);
+    --border-color-hover: rgba(59, 130, 246, 0.15);
+    --navbar-bg: rgba(30, 41, 59, 0.88);
+    --navbar-text: #f1f5f9;
+    --input-bg: rgba(51, 65, 85, 0.95);
+    --input-text: #e2e8f0;
+    --input-placeholder: #64748b;
+    --button-highlight: rgba(59, 130, 246, 0.1);
+    --accent-color: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-secondary-color: #3b82f6;
+    --accent-light: #1e3a8a;
+    --success-color: #34d399;
+    --success-light: #064e3b;
+    --warning-color: #fbbf24;
+    --warning-light: #78350f;
+    --error-color: #f87171;
+    --error-bg-color: rgba(153, 27, 27, 0.3);
+    --card-bg: rgba(51, 65, 85, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --highlight-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+}
+
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.app-container {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    transition: background-color var(--transition-speed);
+}
+
+/* Typography scale */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+/* Form and input styles - Professional refinements */
+input, textarea {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-speed);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--input-placeholder);
+    font-weight: 400;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15), 0 1px 3px rgba(59, 130, 246, 0.1);
+    background-color: var(--bg-secondary);
+}
+
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+/* Professional card styles */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-speed);
+}
+
+.card:hover {
+    box-shadow: var(--glass-shadow-hover);
+    border-color: var(--border-color-hover);
+}
+
+/* Professional button styles */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: inherit;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.button-primary {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.button-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.button-secondary:hover {
+    background-color: var(--glass-bg);
+    border-color: var(--border-color-hover);
+}
+
+.button-glow {
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s var(--spring-easing);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--button-glow);
+}
+
+.button-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+/* Advanced Glassmorphism */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: all var(--transition-speed) var(--animation-spring);
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: transform var(--transition-speed) var(--animation-spring),
+                box-shadow var(--transition-speed) var(--animation-ease);
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow), var(--glass-glow);
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Shine Effect */
+@keyframes shine {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+.shine-effect {
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        transparent 25%,
+        var(--border-color) 45%,
+        transparent 65%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shine 6s linear infinite;
+}
+
+/* Button Styles */
+.glass-button {
+    background: var(--glass-button-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background-image: var(--glass-shine);
+    animation: shine 8s infinite linear;
+    pointer-events: none;
+}
+
+.glass-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    background: var(--glass-button-bg);
+}
+
+.glass-button:active {
+    transform: translateY(1px);
+}
+
+/* Container and Layout */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.content-section {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Professional selection and focus states */
+::selection {
+    background: var(--accent-light);
+    color: var(--text-primary);
+}
+
+::-moz-selection {
+    background: var(--accent-light);
+    color: var(--text-primary);
+}
+
+/* Professional focus management */
+*:focus {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Professional link styles */
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* Professional scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color-hover);
+}
+
+/* Ensure consistent font rendering */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Professional animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Print styles for professional documents */
+@media print {
+    * {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+    
+    .navbar,
+    .footer {
+        display: none !important;
+    }
+    
+        .app-content {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+    }

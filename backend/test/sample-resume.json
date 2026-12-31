@@ -1,0 +1,80 @@
+{
+  "basics": {
+    "name": "Aditya Yadav",
+    "headline": "Software Engineer Intern",
+    "email": "yadi.tya5224@gmail.com",
+    "phone": "+91 7068731914",
+    "location": "Kanpur, India",
+    "links": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/example" },
+      { "label": "GitHub", "url": "https://github.com/example" }
+    ]
+  },
+  "summary": "Second-year Computer Science undergraduate (CGPA 8.9) targeting Software Engineering internships, with hands-on experience building and deploying full-stack applications and REST APIs end-to-end. Solved 694+ DSA problems across LeetCode, Codeforces and CodeChef, and merged 5 pull requests as an active open-source contributor.",
+  "skills": [
+    { "category": "Programming Languages", "items": "Java, C++, C, Python, Scala, JavaScript, TypeScript, Go, Ruby, SQL" },
+    { "category": "Backend & Systems", "items": "Node.js, Express, FastAPI, Spring Boot, RESTful APIs, SOAP Web Services, Distributed Systems, Concurrency, Multi-threading, System Design, Networking" },
+    { "category": "Data, Cloud & DevOps", "items": "Redis, Kafka, MongoDB, ChromaDB, AWS, GCP, Docker, Docker Compose, CI/CD, Vercel, Firebase" },
+    { "category": "AI & Machine Learning", "items": "Generative AI, RAG Pipelines, Gemini API, SentenceTransformers, HuggingFace Embeddings, Time Series Analysis, Data Mining" }
+  ],
+  "experience": [
+    {
+      "role": "Competitive Programmer & DSA Practitioner", "organization": "LeetCode, Codeforces, CodeChef, GeeksforGeeks", "location": "", "start": "Jan 2025", "end": "Present",
+      "bullets": [
+        "Solved 694+ data structures and algorithms problems (515 on LeetCode + GFG: 263 Easy, 228 Medium, 24 Hard) across 362 active days, with a 44-day maximum streak.",
+        "Built proficiency in Arrays, Strings, HashMap/Set, Sorting, Two Pointers, Binary Search and Dynamic Programming through consistent, structured practice.",
+        "Achieved a LeetCode contest rating of 1606 across 56 contests and competed on Codeforces and CodeChef."
+      ]
+    },
+    {
+      "role": "Open Source Contributor", "organization": "GirlScript Summer of Code (GSSoC '26)", "location": "", "start": "Jun 2026", "end": "Present",
+      "bullets": [
+        "Merged 5 pull requests into story-spark-ai, including bug fixes, client-side abort controllers with backend request timeouts, and per-tier AI generation quotas.",
+        "Earned 9 badges and 549 leaderboard points, ranking in the top 4% (Global Rank #1,534 of 47,951 participants).",
+        "Collaborated with maintainers on beginner and advanced issues spanning testing, bug fixes and performance work."
+      ]
+    },
+    {
+      "role": "Campus Ambassador", "organization": "Google Student Ambassador Program", "location": "", "start": "Jan 2025", "end": "Present",
+      "bullets": [
+        "Represent Google on campus, connecting students with Google tools, resources and the developer community through peer-led outreach.",
+        "Organize campus workshops that help students explore Google technologies and build technical and communication skills."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "RecoverAI: Autonomous Revenue Recovery Platform", "tech": "TypeScript, Node.js, React, Express, Razorpay", "link": "", "date": "2026",
+      "bullets": [
+        "Architected a full-stack TypeScript/Node.js application (React, Express) that automates revenue-recovery workflows by integrating Razorpay into internal systems via REST APIs.",
+        "Built a deterministic policy engine enforcing approval thresholds, cooldowns, retry limits and opt-out checks before automated actions execute.",
+        "Implemented HMAC-SHA256 verified webhook ingestion with timing-safe checks and idempotency locks, backed by a 29-test automated suite (29/29 passing)."
+      ]
+    },
+    {
+      "name": "CareerCompass: AI Career Navigation Platform", "tech": "Next.js, TypeScript, Firebase, MongoDB, Gemini API", "link": "", "date": "2025 – 2026",
+      "bullets": [
+        "Collaborated as Backend Developer in a 4-member team building a Next.js/TypeScript platform for career roadmaps, resume tailoring and interview practice.",
+        "Implemented Firebase authentication with a MongoDB/Mongoose backend and integrated the Gemini API to generate structured, multi-phase career roadmaps.",
+        "Built server-side API routes for roadmap generation, resume tailoring and AI interview chat, with input validation and error handling."
+      ]
+    },
+    {
+      "name": "Helping Bug: Developer Codebase Copilot & Hybrid RAG Assistant", "tech": "Python, FastAPI, ChromaDB, Gemini", "link": "", "date": "2025",
+      "bullets": [
+        "Built an AI developer copilot that ingests repositories via GitHub URL or ZIP upload, indexing AST structures and dependency graphs for deep codebase understanding.",
+        "Engineered a 4-way hybrid retrieval pipeline (semantic, BM25, structural, graph) with reranking, delivering line-cited answers with 92% Recall@K and 100% citation accuracy.",
+        "Implemented execution-path tracing, change-impact risk scoring and Zip-Slip/Zip-Bomb protection for secure multi-source ingestion."
+      ]
+    }
+  ],
+  "education": [
+    { "institution": "Pranveer Singh Institute of Technology", "degree": "Bachelor of Technology in Computer Science", "location": "Kanpur", "start": "Sep 2025", "end": "Present", "gpa": "CGPA: 8.9", "details": [] }
+  ],
+  "certifications": [
+    { "name": "McKinsey Forward Program: Strategic Problem Solving & Digital AI Toolkit", "issuer": "McKinsey & Company", "date": "2025" },
+    { "name": "Software Engineering Job Simulation: Java, Spring Boot, Apache Kafka", "issuer": "JPMorgan Chase & Co.", "date": "2025" },
+    { "name": "Data Analytics Job Simulation: Forensic technology & data-driven recommendations", "issuer": "Deloitte", "date": "2025" }
+  ],
+  "achievements": []
+}

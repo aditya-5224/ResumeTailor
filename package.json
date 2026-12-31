@@ -1,0 +1,15 @@
+{
+  "name": "ai-resume-tailor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "npm --prefix backend run dev",
+    "start:frontend": "npm --prefix frontend run dev",
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install",
+    "test:smoke": "npm --prefix backend run test:smoke"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.1"
+  }
+}
